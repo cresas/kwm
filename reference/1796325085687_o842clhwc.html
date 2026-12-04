@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-dijitalim | Türkiye Yüzyılı Maarif Modeli Uyumlu Etkileşimli Eğitim Stüdyosu</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* TEMA DEĞİŞKENLERİ (AÇIK & KOYU MOD) */
+        :root {
+            --bg-main: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --bg-elevated: #F1F5F9;
+            --bg-nav: rgba(255, 255, 255, 0.88);
+            --text-main: #0B1633;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --border-color: #E2E8F0;
+            --accent: #2563EB;
+            --accent-hover: #1D4ED8;
+            --accent-soft: rgba(37, 99, 235, 0.14);
+            --grid-line: rgba(37, 99, 235, 0.05);
+            --card-shadow: 0 4px 20px -4px rgba(11, 22, 51, 0.06);
+            --card-hover-shadow: 0 0 0 3px var(--accent-soft), 0 18px 34px -10px rgba(11, 22, 51, 0.14);
+        }
+
+        html.dark {
+            --bg-main: #060B19;
+            --bg-surface: #0F172A;
+            --bg-elevated: #1E293B;
+            --bg-nav: rgba(6, 11, 25, 0.88);
+            --text-main: #F8FAFC;
+            --text-muted: #CBD5E1;
+            --text-subtle: #94A3B8;
+            --border-color: #1E293B;
+            --accent: #3B82F6;
+            --accent-hover: #60A5FA;
+            --accent-soft: rgba(59, 130, 246, 0.22);
+            --grid-line: rgba(59, 130, 246, 0.07);
+            --card-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.45);
+            --card-hover-shadow: 0 0 0 3px var(--accent-soft), 0 20px 38px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        /* GENEL ARAYÜZ & METİN SEÇİM ENGELİ */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Sadece form alanlarında metin seçimi ve yazma serbest */
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+        }
+
+        /* ARKA PLAN IZGARA & HERO GRADIENT */
+        .tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        }
+
+        .hero-surface {
+            background: radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.15) 0%, transparent 45%),
+                        radial-gradient(circle at 12% 82%, rgba(13, 148, 136, 0.12) 0%, transparent 42%),
+                        var(--bg-main);
+        }
+
+        .glass-nav {
+            background-color: var(--bg-nav);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* REVEAL & IS-VISIBLE SCROLL ANİMASYONLARI */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px) scale(0.985);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* COLLAB-CARD & MODÜL KUTULARI ÇERÇEVE HOVER EFEKTİ */
+        .collab-card {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease;
+        }
+
+        .collab-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        /* MODAL TAM EKRAN & MOBİL ÖLÇEKLEME */
+        .modal-fullscreen {
+            width: 100vw !important;
+            height: 100dvh !important;
+            max-width: 100vw !important;
+            max-height: 100dvh !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+        }
+
+        @media (max-width: 768px) {
+            #sim-modal {
+                padding: 0 !important;
+            }
+            #modal-container {
+                width: 100vw !important;
+                height: 100dvh !important;
+                max-width: 100vw !important;
+                max-height: 100dvh !important;
+                border-radius: 0 !important;
+                border: none !important;
+            }
+        }
+
+        #iframe-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #iframe-viewport.fit-mode {
+            overflow: hidden;
+        }
+
+        #sim-iframe {
+            transform-origin: top left;
+            transition: transform 0.25s ease;
+        }
+
+        /* ÖZEL SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #64748B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marka Logosu -->
+                <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-900 via-blue-700 to-blue-500 flex items-center justify-center text-white shadow-lg shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-atom text-lg sm:text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight block leading-none" style="color: var(--text-main);">
+                            E-dijitalim<span class="text-blue-600 dark:text-blue-400">.</span>
+                        </span>
+                        <span data-i18n="brandSubtitle" class="text-[10px] sm:text-[11px] font-medium tracking-wider uppercase mt-0.5 block" style="color: var(--text-subtle);">
+                            EdTech & Simülasyon Stüdyosu
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Navigasyon Kutuları -->
+                <nav class="hidden lg:flex items-center gap-2">
+                    <a href="#hakkimizda" data-i18n="navAbout" class="menu-box px-4 py-2 rounded-xl text-sm font-semibold" style="color: var(--text-muted);">
+                        Hakkımızda & Vizyon
+                    </a>
+                    <a href="#uretim-alanlari" data-i18n="navAreas" class="menu-box px-4 py-2 rounded-xl text-sm font-semibold" style="color: var(--text-muted);">
+                        Üretim Alanlarımız
+                    </a>
+                    <a href="#kutuphane" class="menu-box px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2" style="color: var(--text-muted);">
+                        <span data-i18n="navLibrary">Simülasyon Kütüphanesi</span>
+                        <span class="px-2 py-0.5 text-[11px] font-bold bg-blue-600 text-white rounded-full">48</span>
+                    </a>
+                </nav>
+
+                <!-- Sağ Aksiyonlar: Dil Seçici (TR/EN) + Tema Değiştirici + İletişim + Mobil Menü -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- TR / EN Dil Geçiş Butonu -->
+                    <button id="lang-toggle-btn" type="button" aria-label="Dil Değiştir / Switch Language" class="menu-box px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-bold cursor-pointer" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+                        <i class="fa-solid fa-globe text-blue-600 dark:text-blue-400 text-xs sm:text-sm"></i>
+                        <span id="lang-tr-badge" class="text-blue-600 dark:text-blue-400">TR</span>
+                        <span class="opacity-40">/</span>
+                        <span id="lang-en-badge" class="opacity-55">EN</span>
+                    </button>
+
+                    <!-- Koyu / Açık Mod Geçiş Butonu -->
+                    <button id="theme-toggle-btn" type="button" aria-label="Tema Değiştir" class="menu-box px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+                        <i id="theme-icon" class="fa-solid fa-moon text-blue-600 dark:text-amber-400 text-sm"></i>
+                        <span id="theme-label" class="hidden md:inline">Koyu Mod</span>
+                    </button>
+
+                    <!-- Yayınevi İş Birliği Butonu -->
+                    <a href="#iletisim" class="hidden xl:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5">
+                        <span data-i18n="navCta">Yayınevi İş Birliği</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+
+                    <!-- Mobil Menü Tetikleyici -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç" class="lg:hidden p-2 sm:p-2.5 rounded-xl border transition-colors cursor-pointer" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+                        <i class="fa-solid fa-bars text-base sm:text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden lg:hidden px-4 pt-3 pb-6 space-y-2 shadow-2xl border-b" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+            <a href="#hakkimizda" data-i18n="navAbout" class="mobile-link menu-box block px-4 py-3 rounded-xl text-base font-semibold" style="color: var(--text-main);">Hakkımızda & Vizyonumuz</a>
+            <a href="#uretim-alanlari" data-i18n="navAreas" class="mobile-link menu-box block px-4 py-3 rounded-xl text-base font-semibold" style="color: var(--text-main);">Üretim Alanlarımız</a>
+            <a href="#kutuphane" data-i18n="mobileNavLibrary" class="mobile-link menu-box block px-4 py-3 rounded-xl text-base font-semibold" style="color: var(--text-main);">Simülasyon Kütüphanesi (48 İçerik)</a>
+            <div class="pt-2">
+                <a href="#iletisim" class="mobile-link flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-blue-600 text-white font-semibold shadow-md">
+                    <span data-i18n="mobileNavCta">Teklif Al / İletişime Geç</span>
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BÖLÜMÜ -->
+    <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28 hero-surface tech-grid overflow-hidden border-b" style="border-color: var(--border-color);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <!-- Üst Güven Rozetleri -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-7">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-blue-950 text-white border border-slate-700 dark:border-blue-800 text-xs font-semibold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span data-i18n="badgeMaarif">Türkiye Yüzyılı Maarif Modeli Tam Uyumlu</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm border" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+                        <i class="fa-solid fa-award text-blue-600 dark:text-blue-400"></i>
+                        <span data-i18n="badge2019">2019'dan Beri Dijital Eğitimde Öncü</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-600/10 border border-blue-500/25 text-blue-700 dark:text-blue-300 text-xs font-semibold">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                        <span data-i18n="badgeOrgm">ORGM Ortak Proje Deneyimi</span>
+                    </span>
+                </div>
+
+                <!-- Ana Başlık -->
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.15] mb-6" style="color: var(--text-main);">
+                    <span data-i18n="heroTitle1">Geleceğin Eğitimini</span> <br class="hidden sm:block">
+                    <span data-i18n="heroTitle2" class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-500 to-teal-500">
+                        Etkileşimli Simülasyonlarla
+                    </span> <span data-i18n="heroTitle3">İnşa Ediyoruz</span>
+                </h1>
+
+                <!-- Alt Açıklama -->
+                <p data-i18n="heroDesc" class="text-base sm:text-xl leading-relaxed max-w-3xl mx-auto mb-10 font-normal" style="color: var(--text-muted);">
+                    2019 yılında Türkiye'de etkileşimli dijital içerik ekosisteminin doğuşundan bu yana; 
+                    <strong class="font-semibold" style="color: var(--text-main);">PhET standartlarında fen laboratuvarları</strong>, 
+                    <strong class="font-semibold" style="color: var(--text-main);">ArcGIS tarzı interaktif tarihi haritalar</strong> ve 
+                    oyunlaştırılmış öğrenme deneyimleriyle yayınevleri ve kurumlar için Türkiye'de daha önce yapılmamış anahtar teslim projeler üretiyoruz.
+                </p>
+
+                <!-- CTA Butonları -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#kutuphane" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base shadow-xl shadow-blue-600/25 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-play-circle text-lg"></i>
+                        <span data-i18n="heroBtnExplore">48 İçeriği Canlı İncele</span>
+                    </a>
+                    <a href="#iletisim" class="collab-card w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl font-semibold text-base" style="color: var(--text-main);">
+                        <i class="fa-solid fa-building text-blue-600 dark:text-blue-400"></i>
+                        <span data-i18n="heroBtnPartner">Yayınevi İş Birliği / İletişim</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kurumsal Rakamlar / Güven Şeridi -->
+            <div class="mt-14 sm:mt-16 pt-10 border-t grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto" style="border-color: var(--border-color);">
+                <div class="collab-card reveal p-4 sm:p-5 rounded-2xl text-center">
+                    <div data-i18n="stat1Val" class="font-display font-extrabold text-2xl sm:text-3xl" style="color: var(--text-main);">2019'dan</div>
+                    <div data-i18n="stat1Label" class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-subtle);">Beri Kesintisiz Ar-Ge & Üretim</div>
+                </div>
+                <div class="collab-card reveal p-4 sm:p-5 rounded-2xl text-center" style="transition-delay: 80ms;">
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl text-blue-600 dark:text-blue-400">ORGM</div>
+                    <div data-i18n="stat2Label" class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-subtle);">Ortak Yürütülen Başarılı Projeler</div>
+                </div>
+                <div class="collab-card reveal p-4 sm:p-5 rounded-2xl text-center" style="transition-delay: 160ms;">
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl text-teal-600 dark:text-teal-400">%100</div>
+                    <div data-i18n="stat3Label" class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-subtle);">Maarif Modeli Beceri Odaklı Yapı</div>
+                </div>
+                <div class="collab-card reveal p-4 sm:p-5 rounded-2xl text-center" style="transition-delay: 240ms;">
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-600 dark:text-indigo-400">48+</div>
+                    <div data-i18n="stat4Label" class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-subtle);">Yayında Olan İnteraktif Modül</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BİZ KİMİZ & KURUMSAL TECRÜBE BÖLÜMÜ -->
+    <section id="hakkimizda" class="py-16 sm:py-20 lg:py-28" style="background-color: var(--bg-surface);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Sol Kolon: Hikaye ve Kurumsal Vizyon -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-compass"></i>
+                        <span data-i18n="aboutBadge">Biz Kimiz & Vizyonumuz</span>
+                    </div>
+                    
+                    <h2 data-i18n="aboutTitle" class="font-display font-extrabold text-2xl sm:text-4xl leading-tight" style="color: var(--text-main);">
+                        Türkiye'de Yapılmamış Etkileşimli Eğitim Teknolojilerini Tasarlıyoruz
+                    </h2>
+                    
+                    <p data-i18n="aboutP1" class="leading-relaxed text-base sm:text-lg" style="color: var(--text-muted);">
+                        <strong style="color: var(--text-main);">E-dijitalim</strong> olarak, Türkiye'de etkileşimli dijital eğitim materyalleri kavramının ilk ortaya çıktığı <strong>2019 yılından bu yana</strong> eğitim teknolojileri alanında öncü çalışmalar yürütüyoruz.
+                    </p>
+                    
+                    <p data-i18n="aboutP2" class="leading-relaxed" style="color: var(--text-muted);">
+                        Geçtiğimiz yıllarda <strong>Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü (ORGM)</strong> ile ortaklaşa pek çok kapsamlı projeye imza attık. Son 2 yılda geliştirdiğimiz Fizik, Kimya ve Hayat Bilgisi simülasyonlarımız akademik ve pedagojik onay süreçlerinden başarıyla geçerek aktif kullanıma sunuldu.
+                    </p>
+
+                    <div class="collab-card p-5 rounded-2xl space-y-3" style="background-color: var(--bg-main);">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-blue-600/20">
+                                <i class="fa-solid fa-layer-group text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="aboutBoxTitle" class="font-display font-bold text-base" style="color: var(--text-main);">Yayınevleri ve Kurumlar İçin Özel Üretim</h4>
+                                <p data-i18n="aboutBoxDesc" class="text-sm mt-1 leading-relaxed" style="color: var(--text-muted);">
+                                    Kamu alımlarının 2028 dönemine kadar planlandığı bu süreçte; birikimimizi ve Ar-Ge gücümüzü özel sektör yayınevleri, dijital eğitim platformları ve eğitim kurumlarının hizmetine sunuyoruz. Z-Kitap ve LMS sistemlerinize özel, sıfırdan tasarlanmış etkileşimli dünyalar kuruyoruz.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Kolon: Uzmanlık Kartları -->
+                <div class="lg:col-span-6 grid sm:grid-cols-2 gap-5">
+                    <div class="collab-card reveal p-6 rounded-2xl">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600/15 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-flask-vial text-2xl"></i>
+                        </div>
+                        <h3 data-i18n="pillar1Title" class="font-display font-bold text-lg mb-2" style="color: var(--text-main);">Pedagojik Mühendislik</h3>
+                        <p data-i18n="pillar1Desc" class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                            Sadece görsel animasyon değil; öğrencinin değişkenleri manipüle ederek hipotez kurduğu, gerçek fiziksel ve kimyasal formüllere dayalı laboratuvarlar geliştiriyoruz.
+                        </p>
+                    </div>
+
+                    <div class="collab-card reveal p-6 rounded-2xl" style="transition-delay: 80ms;">
+                        <div class="w-12 h-12 rounded-xl bg-teal-600/15 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-earth-americas text-2xl"></i>
+                        </div>
+                        <h3 data-i18n="pillar2Title" class="font-display font-bold text-lg mb-2" style="color: var(--text-main);">Coğrafi & Tarihi Mekansallık</h3>
+                        <p data-i18n="pillar2Desc" class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                            ArcGIS mantığında katmanlı tarihi haritalar, ticaret yolları ve kronolojik zaman çizelgeleriyle soyut tarih ve coğrafya konularını somutlaştırıyoruz.
+                        </p>
+                    </div>
+
+                    <div class="collab-card reveal p-6 rounded-2xl" style="transition-delay: 160ms;">
+                        <div class="w-12 h-12 rounded-xl bg-amber-600/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-universal-access text-2xl"></i>
+                        </div>
+                        <h3 data-i18n="pillar3Title" class="font-display font-bold text-lg mb-2" style="color: var(--text-main);">Erişilebilirlik & Kapsayıcılık</h3>
+                        <p data-i18n="pillar3Desc" class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                            ORGM iş birliği tecrübemizle; her öğrenme düzeyine uygun, sade arayüzlü, yüksek kontrastlı ve dikkat dağıtmayan kapsayıcı tasarımlar üretiyoruz.
+                        </p>
+                    </div>
+
+                    <div class="collab-card reveal p-6 rounded-2xl" style="transition-delay: 240ms;">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-code text-2xl"></i>
+                        </div>
+                        <h3 data-i18n="pillar4Title" class="font-display font-bold text-lg mb-2" style="color: var(--text-main);">Sorunsuz Entegrasyon</h3>
+                        <p data-i18n="pillar4Desc" class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                            Akıllı tahta (Pardus/Windows), tablet, mobil ve tüm Z-Kitap / SCORM / LMS altyapılarında eklenti gerektirmeden saniyeler içinde açılan hafif mimari.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÜRETİM ALANLARIMIZ (NELER YAPIYORUZ?) -->
+    <section id="uretim-alanlari" class="py-16 sm:py-20 border-t border-b relative overflow-hidden" style="background-color: var(--bg-main); border-color: var(--border-color);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14 sm:mb-16 reveal">
+                <span data-i18n="areasBadge" class="inline-block px-3.5 py-1 rounded-full bg-blue-600/10 border border-blue-500/25 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
+                    Çözüm & Üretim Yelpazemiz
+                </span>
+                <h2 data-i18n="areasTitle" class="font-display font-extrabold text-2xl sm:text-4xl mb-4" style="color: var(--text-main);">
+                    Yayınevleri İçin Anahtar Teslim Dijital İçerik Modülleri
+                </h2>
+                <p data-i18n="areasDesc" class="text-base sm:text-lg" style="color: var(--text-muted);">
+                    Kitaplarınızdaki kazanımları statik sayfalardan çıkarıp öğrencilerin dokunarak, deneyerek ve keşfederek öğrendiği etkileşimli deneyimlere dönüştürüyoruz.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Alan 1 -->
+                <div class="collab-card reveal rounded-2xl p-6 group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-600/15 border border-blue-500/25 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-atom text-2xl"></i>
+                    </div>
+                    <h3 data-i18n="area1Title" class="font-display font-bold text-xl mb-3" style="color: var(--text-main);">PhET Tarzı Fizik & Kimya Laboratuvarları</h3>
+                    <p data-i18n="area1Desc" class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);">
+                        Gerçek zamanlı grafikler, vektör çizimleri, devre kurulumları, gaz kanunları ve moleküler bağ simülasyonlarıyla güvenli sanal laboratuvar ortamları.
+                    </p>
+                    <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-check-circle"></i> <span data-i18n="area1Tag">Gerçek Zamanlı Veri & Grafik</span>
+                    </span>
+                </div>
+
+                <!-- Alan 2 -->
+                <div class="collab-card reveal rounded-2xl p-6 group" style="transition-delay: 80ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-600/15 border border-teal-500/25 flex items-center justify-center text-teal-600 dark:text-teal-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-map-location-dot text-2xl"></i>
+                    </div>
+                    <h3 data-i18n="area2Title" class="font-display font-bold text-xl mb-3" style="color: var(--text-main);">ArcGIS Tarzı Etkileşimli Tarih & Coğrafya Haritaları</h3>
+                    <p data-i18n="area2Desc" class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);">
+                        Yakınlaştırılabilir, katmanlı (sınırlar, ticaret yolları, savaş rotaları, iklim kuşakları) ve bilgi kartlarıyla zenginleştirilmiş mekânsal tarih atlasları.
+                    </p>
+                    <span class="text-xs font-semibold text-teal-600 dark:text-teal-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-check-circle"></i> <span data-i18n="area2Tag">Katmanlı Coğrafi Bilgi Sistemi</span>
+                    </span>
+                </div>
+
+                <!-- Alan 3 -->
+                <div class="collab-card reveal rounded-2xl p-6 group" style="transition-delay: 160ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-600/15 border border-amber-500/25 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-timeline text-2xl"></i>
+                    </div>
+                    <h3 data-i18n="area3Title" class="font-display font-bold text-xl mb-3" style="color: var(--text-main);">İnteraktif Zaman Çizelgeleri & İnfografikler</h3>
+                    <p data-i18n="area3Desc" class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);">
+                        Tarihsel olayları neden-sonuç ilişkisi içinde kronolojik olarak bağlayan, görsel ve metinsel derinlik sunan akıcı zaman tünelleri ve veri panoları.
+                    </p>
+                    <span class="text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-check-circle"></i> <span data-i18n="area3Tag">Kronolojik & Tematik Filtreleme</span>
+                    </span>
+                </div>
+
+                <!-- Alan 4 -->
+                <div class="collab-card reveal rounded-2xl p-6 group" style="transition-delay: 240ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-600/15 border border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gamepad text-2xl"></i>
+                    </div>
+                    <h3 data-i18n="area4Title" class="font-display font-bold text-xl mb-3" style="color: var(--text-main);">Oyunlaştırılmış Etkinlikler & HTML5 Modüller</h3>
+                    <p data-i18n="area4Desc" class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);">
+                        Sınıf içi yarışma modülleri, kelime/kavram bulmacaları, Educaplay tarzı eşleştirme oyunları ve ses kayıt stüdyosu gibi etkileşimli araçlar.
+                    </p>
+                    <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-check-circle"></i> <span data-i18n="area4Tag">Akıllı Tahta & Sınıf İçi Etkileşim</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ETKİLEŞİMLİ İÇERİK KÜTÜPHANESİ (SAYFALANDIRMALI PORTFOLYO) -->
+    <section id="kutuphane" class="py-16 sm:py-20 lg:py-28 relative" style="background-color: var(--bg-surface);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Başlık ve Arama Alanı -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span data-i18n="libBadge">Canlı Etkileşimli Portfolyo</span>
+                    </div>
+                    <h2 data-i18n="libTitle" class="font-display font-extrabold text-2xl sm:text-4xl" style="color: var(--text-main);">
+                        Yayınlanan Simülasyon ve İçeriklerimiz
+                    </h2>
+                    <p data-i18n="libDesc" class="mt-2 max-w-2xl text-sm sm:text-base" style="color: var(--text-muted);">
+                        Toplam <strong style="color: var(--text-main);">48 etkileşimli modül</strong> kategorilere ayrılmıştır. Sayfalar arası geçiş yapabilir ve <strong style="color: var(--text-main);">"Simülasyonu Başlat"</strong> ile mobil veya masaüstünde ekrana sığdırılmış tam ekran deneyimleyebilirsiniz.
+                    </p>
+                </div>
+
+                <!-- Arama Kutusu -->
+                <div class="w-full lg:w-80 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2" style="color: var(--text-subtle);"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Simülasyon, ders veya konu ara..." 
+                        class="w-full pl-11 pr-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all border"
+                        style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-main);"
+                    >
+                </div>
+            </div>
+
+            <!-- Kategori Filtre Sekmeleri -->
+            <div id="category-filters" class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-8 reveal">
+                <button data-category="all" class="filter-pill active px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                    <span data-i18n="catAll">Tümü</span>
+                    <span class="count-badge px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">48</span>
+                </button>
+                <button data-category="fizik" class="filter-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-bolt text-blue-500"></i>
+                    <span data-i18n="catPhysics">Fizik Simülasyonları</span>
+                    <span class="count-badge px-2 py-0.5 text-xs rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400">23</span>
+                </button>
+                <button data-category="kimya-fen" class="filter-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-flask text-teal-500"></i>
+                    <span data-i18n="catChemistry">Kimya & Astronomi</span>
+                    <span class="count-badge px-2 py-0.5 text-xs rounded-full bg-teal-500/15 text-teal-600 dark:text-teal-400">5</span>
+                </button>
+                <button data-category="sosyal-tarih" class="filter-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-map-location-dot text-amber-500"></i>
+                    <span data-i18n="catHistory">Tarih & Coğrafya</span>
+                    <span class="count-badge px-2 py-0.5 text-xs rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">10</span>
+                </button>
+                <button data-category="oyun-etkinlik" class="filter-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-puzzle-piece text-indigo-500"></i>
+                    <span data-i18n="catGames">Türkçe & Oyunlaştırma</span>
+                    <span class="count-badge px-2 py-0.5 text-xs rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">10</span>
+                </button>
+            </div>
+
+            <!-- Üst Bilgi Şeridi: Aktif Sonuç ve Sayfa Bilgisi -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 text-xs sm:text-sm" style="color: var(--text-subtle);">
+                <div id="results-summary">
+                    Toplam <strong style="color: var(--text-main);">48</strong> içerikten <strong style="color: var(--text-main);">1 - 9</strong> arası gösteriliyor
+                </div>
+                <div id="page-indicator" class="font-semibold" style="color: var(--text-main);">
+                    Sayfa 1 / 6
+                </div>
+            </div>
+
+            <!-- Projeler Grid Alanı (Mobilde 1, Tablette 2, Masaüstünde 3 Kolon) -->
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- JavaScript ile dinamik doldurulacak -->
+            </div>
+
+            <!-- Sonuç Bulunamadı Mesajı -->
+            <div id="empty-state" class="hidden text-center py-16 rounded-3xl border" style="background-color: var(--bg-main); border-color: var(--border-color);">
+                <div class="w-16 h-16 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-search text-2xl"></i>
+                </div>
+                <h3 data-i18n="emptyTitle" class="font-display font-bold text-lg" style="color: var(--text-main);">Aramanızla eşleşen içerik bulunamadı</h3>
+                <p data-i18n="emptyDesc" class="text-sm mt-1 mb-5" style="color: var(--text-muted);">Farklı bir anahtar kelime deneyebilir veya tüm kategorileri görüntüleyebilirsiniz.</p>
+                <button id="reset-filters-btn" data-i18n="emptyBtn" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors cursor-pointer">
+                    Tüm İçerikleri Göster
+                </button>
+            </div>
+
+            <!-- SAYFALANDIRMA (PAGINATION: Önceki | 1 | 2 | 3 | ... | Sonraki) -->
+            <div id="pagination-wrapper" class="mt-12 pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4" style="border-color: var(--border-color);">
+                <p data-i18n="paginationHint" class="text-xs sm:text-sm text-center sm:text-left" style="color: var(--text-subtle);">
+                    Sayfalar arası geçiş yaparak tüm içerikleri inceleyebilirsiniz.
+                </p>
+                <nav id="pagination-controls" aria-label="Sayfalama" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                    <!-- JavaScript ile dinamik sayfa butonları oluşturulacak -->
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- YAYINEVLERİ & KURUMLAR İÇİN İŞ BİRLİĞİ VE İLETİŞİM BÖLÜMÜ -->
+    <section id="iletisim" class="py-16 sm:py-20 lg:py-28 border-t" style="background-color: var(--bg-main); border-color: var(--border-color);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 rounded-3xl p-6 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden border border-slate-800">
+                <!-- Arka Plan Dekor -->
+                <div class="absolute -right-20 -top-20 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid lg:grid-cols-12 gap-10 sm:gap-12 relative z-10 items-center">
+                    <!-- Sol Bilgi Alanı -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-blue-300 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-handshake"></i>
+                            <span data-i18n="contactBadge">Kurumsal İş Birliği & Üretim</span>
+                        </span>
+
+                        <h2 data-i18n="contactTitle" class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+                            Yayınlarınızı Türkiye Yüzyılı Maarif Modeli'ne Birlikte Hazırlayalım
+                        </h2>
+
+                        <p data-i18n="contactDesc" class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            Z-Kitap içerikleri, dijital öğrenme platformları, özel simülasyon paketleri ve etkileşimli harita projeleriniz için tecrübeli Ar-Ge ekibimizle tanışın.
+                        </p>
+
+                        <ul class="space-y-3.5 pt-2">
+                            <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <span data-i18n="contactBullet1">Yayınevinize özel kurumsal kimlik ve marka giydirme</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <span data-i18n="contactBullet2">Tüm Z-Kitap motorları, LMS ve akıllı tahtalarla %100 uyum</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <span data-i18n="contactBullet3">Hızlı prototipleme ve zamanında anahtar teslim proje yönetimi</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Sağ İletişim Formu -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl p-6 sm:p-8 shadow-xl border" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+                            <h3 data-i18n="formTitle" class="font-display font-bold text-xl mb-1" style="color: var(--text-main);">Proje & İş Birliği Talebi Oluşturun</h3>
+                            <p data-i18n="formSubtitle" class="text-sm mb-6" style="color: var(--text-muted);">Bilgilerinizi bırakın, demo sunum ve katalog detaylarıyla size dönüş yapalım.</p>
+
+                            <form id="contact-form" class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="name" data-i18n="labelName" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Adınız Soyadınız *</label>
+                                        <input type="text" id="name" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-main);">
+                                    </div>
+                                    <div>
+                                        <label for="organization" data-i18n="labelOrg" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Yayınevi / Kurum Adı *</label>
+                                        <input type="text" id="organization" required placeholder="Kurum veya Yayınevi" class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-main);">
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="email" data-i18n="labelEmail" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Kurumsal E-Posta *</label>
+                                        <input type="email" id="email" required placeholder="adiniz@kurum.com" class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-main);">
+                                    </div>
+                                    <div>
+                                        <label for="interest" data-i18n="labelInterest" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">İlgilendiğiniz Alan</label>
+                                        <select id="interest" class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-main);">
+                                            <option value="Fen Simülasyonları" data-i18n="opt1">PhET Tarzı Fizik & Kimya Simülasyonları</option>
+                                            <option value="Tarih & Coğrafya Haritaları" data-i18n="opt2">ArcGIS Tarzı Harita & Zaman Çizelgesi</option>
+                                            <option value="Oyunlaştırma & Z-Kitap" data-i18n="opt3">Oyunlaştırılmış Z-Kitap Etkinlikleri</option>
+                                            <option value="Kapsamlı İş Birliği" data-i18n="opt4">Tüm Dersler İçin Kapsamlı İş Birliği</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="message" data-i18n="labelMessage" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Proje Notunuz</label>
+                                    <textarea id="message" rows="3" placeholder="İhtiyaç duyduğunuz sınıf düzeyleri, dersler veya proje detaylarından kısaca bahsedebilirsiniz..." class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-main);"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span data-i18n="btnSubmit">İş Birliği Talebini Gönder</span>
+                                </button>
+                            </form>
+
+                            <!-- Form Gönderim Bildirim Kutusu -->
+                            <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-sm flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-lg mt-0.5"></i>
+                                <div>
+                                    <strong data-i18n="feedbackTitle" class="font-bold block">Talebiniz Başarıyla Alındı!</strong>
+                                    <span data-i18n="feedbackDesc" class="text-xs opacity-90">E-dijitalim proje ekibimiz en kısa sürede sizinle iletişime geçecektir.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg text-white">E-dijitalim</span>
+                        <span data-i18n="footerTagline" class="text-xs text-slate-400 block">2019'dan Beri Etkileşimli Eğitim Teknolojileri</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
+                    <a href="#hakkimizda" data-i18n="footerAbout" class="hover:text-white transition-colors">Hakkımızda</a>
+                    <a href="#uretim-alanlari" data-i18n="footerAreas" class="hover:text-white transition-colors">Üretim Alanları</a>
+                    <a href="#kutuphane" data-i18n="footerSims" class="hover:text-white transition-colors">Simülasyonlar (48)</a>
+                    <a href="#iletisim" data-i18n="footerContact" class="hover:text-white transition-colors">İletişim</a>
+                </div>
+
+                <div class="text-xs text-slate-500 text-center md:text-right">
+                    &copy; <span id="current-year">2026</span> <span data-i18n="footerRights">E-dijitalim Eğitim Teknolojileri. Tüm hakları saklıdır.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CANLI SİMÜLASYON ÖNİZLEME MODALI (MOBİL EKRANA SIĞDIRMA DESTEKLİ) -->
+    <div id="sim-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-2 sm:p-5 transition-opacity">
+        <div id="modal-container" class="w-full max-w-6xl h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border transition-all duration-300" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+            <!-- Modal Üst Bar -->
+            <div class="bg-slate-900 text-white px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 shrink-0 border-b border-slate-800">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                    <span id="modal-badge" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-blue-600 text-white text-[11px] sm:text-xs font-bold shrink-0">
+                        Fizik
+                    </span>
+                    <h3 id="modal-title" class="font-display font-bold text-xs sm:text-base truncate">
+                        Simülasyon Başlığı
+                    </h3>
+                </div>
+
+                <!-- Mobil & Masaüstü Ölçek / Görünüm Kontrolleri -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Ekrana Sığdır / Tam Boyut Geçişi (Özellikle Mobil İçin Kritik) -->
+                    <button id="modal-fit-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[11px] sm:text-xs font-semibold text-white flex items-center gap-1.5 transition-colors cursor-pointer">
+                        <i id="fit-icon" class="fa-solid fa-compress-arrows-alt"></i>
+                        <span id="fit-text">Ekrana Sığdır</span>
+                    </button>
+
+                    <!-- Yeni Sekmede Aç -->
+                    <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" title="Yeni Sekmede Aç" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] sm:text-xs font-semibold text-white flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span data-i18n="modalNewTab" class="hidden md:inline">Yeni Sekmede Aç</span>
+                    </a>
+
+                    <!-- Tam Ekran Yap / Küçült (Masaüstü) -->
+                    <button id="modal-fullscreen-btn" type="button" title="Tam Ekran" class="hidden md:flex px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white items-center gap-1.5 transition-colors cursor-pointer">
+                        <i id="fullscreen-icon" class="fa-solid fa-expand"></i>
+                        <span id="fullscreen-text">Tam Ekran</span>
+                    </button>
+
+                    <!-- Kapat -->
+                    <button id="modal-close-btn" type="button" title="Kapat" class="w-8 h-8 rounded-lg bg-rose-500/25 hover:bg-rose-600 text-rose-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobil Yatay Kullanım Bilgi Şeridi (Sadece dar dikey ekranlarda görünür) -->
+            <div id="mobile-rotate-bar" class="md:hidden bg-blue-950/95 text-blue-200 px-3 py-1.5 text-[11px] flex items-center justify-between border-b border-blue-900/60 shrink-0">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-mobile-screen-button text-blue-400"></i>
+                    <span id="mobile-scale-info">Simülasyon ekranınıza otomatik sığdırıldı.</span>
+                </span>
+                <button id="mobile-bar-close" type="button" class="text-blue-300 hover:text-white px-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal İçerik (Otomatik Ölçeklenebilir Iframe Alanı) -->
+            <div id="iframe-viewport" class="fit-mode flex-1 w-full h-full" style="background-color: var(--bg-main);">
+                <!-- Yükleniyor Spinner -->
+                <div id="iframe-loader" class="absolute inset-0 flex flex-col items-center justify-center z-10 px-4 text-center" style="background-color: var(--bg-main);">
+                    <div class="w-12 h-12 border-4 border-blue-500/25 border-t-blue-600 rounded-full animate-spin mb-3"></div>
+                    <p data-i18n="loaderTitle" class="text-sm font-semibold" style="color: var(--text-main);">Etkileşimli Simülasyon Yükleniyor...</p>
+                    <p data-i18n="loaderSub" class="text-xs mt-1" style="color: var(--text-subtle);">E-dijitalim HTML5 Simülasyon Motoru</p>
+                </div>
+
+                <iframe 
+                    id="sim-iframe" 
+                    src="about:blank" 
+                    class="border-0 relative z-20" 
+                    allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: DİL (TR/EN), TEMA, REVEAL ANİMASYONU, 48 PROJE, SAYFALANDIRMA VE MOBİL UYUMLU MODAL -->
+    <script>
+        // ==========================================
+        // 1. TR / EN ÇEVİRİ SÖZLÜĞÜ
+        // ==========================================
+        let currentLang = localStorage.getItem('edijitalim-lang') || 'tr';
+
+        const translations = {
+            tr: {
+                pageTitle: "E-dijitalim | Türkiye Yüzyılı Maarif Modeli Uyumlu Etkileşimli Eğitim Stüdyosu",
+                brandSubtitle: "EdTech & Simülasyon Stüdyosu",
+                navAbout: "Hakkımızda & Vizyon",
+                navAreas: "Üretim Alanlarımız",
+                navLibrary: "Simülasyon Kütüphanesi",
+                mobileNavLibrary: "Simülasyon Kütüphanesi (48 İçerik)",
+                navCta: "Yayınevi İş Birliği",
+                mobileNavCta: "Teklif Al / İletişime Geç",
+                themeDark: "Koyu Mod",
+                themeLight: "Açık Mod",
+                badgeMaarif: "Türkiye Yüzyılı Maarif Modeli Tam Uyumlu",
+                badge2019: "2019'dan Beri Dijital Eğitimde Öncü",
+                badgeOrgm: "ORGM Ortak Proje Deneyimi",
+                heroTitle1: "Geleceğin Eğitimini",
+                heroTitle2: "Etkileşimli Simülasyonlarla",
+                heroTitle3: "İnşa Ediyoruz",
+                heroDesc: "2019 yılında Türkiye'de etkileşimli dijital içerik ekosisteminin doğuşundan bu yana; <strong class=\"font-semibold\" style=\"color: var(--text-main);\">PhET standartlarında fen laboratuvarları</strong>, <strong class=\"font-semibold\" style=\"color: var(--text-main);\">ArcGIS tarzı interaktif tarihi haritalar</strong> ve oyunlaştırılmış öğrenme deneyimleriyle yayınevleri ve kurumlar için Türkiye'de daha önce yapılmamış anahtar teslim projeler üretiyoruz.",
+                heroBtnExplore: "48 İçeriği Canlı İncele",
+                heroBtnPartner: "Yayınevi İş Birliği / İletişim",
+                stat1Val: "2019'dan",
+                stat1Label: "Beri Kesintisiz Ar-Ge & Üretim",
+                stat2Label: "Ortak Yürütülen Başarılı Projeler",
+                stat3Label: "Maarif Modeli Beceri Odaklı Yapı",
+                stat4Label: "Yayında Olan İnteraktif Modül",
+                aboutBadge: "Biz Kimiz & Vizyonumuz",
+                aboutTitle: "Türkiye'de Yapılmamış Etkileşimli Eğitim Teknolojilerini Tasarlıyoruz",
+                aboutP1: "<strong style=\"color: var(--text-main);\">E-dijitalim</strong> olarak, Türkiye'de etkileşimli dijital eğitim materyalleri kavramının ilk ortaya çıktığı <strong>2019 yılından bu yana</strong> eğitim teknolojileri alanında öncü çalışmalar yürütüyoruz.",
+                aboutP2: "Geçtiğimiz yıllarda <strong>Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü (ORGM)</strong> ile ortaklaşa pek çok kapsamlı projeye imza attık. Son 2 yılda geliştirdiğimiz Fizik, Kimya ve Hayat Bilgisi simülasyonlarımız akademik ve pedagojik onay süreçlerinden başarıyla geçerek aktif kullanıma sunuldu.",
+                aboutBoxTitle: "Yayınevleri ve Kurumlar İçin Özel Üretim",
+                aboutBoxDesc: "Kamu alımlarının 2028 dönemine kadar planlandığı bu süreçte; birikimimizi ve Ar-Ge gücümüzü özel sektör yayınevleri, dijital eğitim platformları ve eğitim kurumlarının hizmetine sunuyoruz. Z-Kitap ve LMS sistemlerinize özel, sıfırdan tasarlanmış etkileşimli dünyalar kuruyoruz.",
+                pillar1Title: "Pedagojik Mühendislik",
+                pillar1Desc: "Sadece görsel animasyon değil; öğrencinin değişkenleri manipüle ederek hipotez kurduğu, gerçek fiziksel ve kimyasal formüllere dayalı laboratuvarlar geliştiriyoruz.",
+                pillar2Title: "Coğrafi & Tarihi Mekansallık",
+                pillar2Desc: "ArcGIS mantığında katmanlı tarihi haritalar, ticaret yolları ve kronolojik zaman çizelgeleriyle soyut tarih ve coğrafya konularını somutlaştırıyoruz.",
+                pillar3Title: "Erişilebilirlik & Kapsayıcılık",
+                pillar3Desc: "ORGM iş birliği tecrübemizle; her öğrenme düzeyine uygun, sade arayüzlü, yüksek kontrastlı ve dikkat dağıtmayan kapsayıcı tasarımlar üretiyoruz.",
+                pillar4Title: "Sorunsuz Entegrasyon",
+                pillar4Desc: "Akıllı tahta (Pardus/Windows), tablet, mobil ve tüm Z-Kitap / SCORM / LMS altyapılarında eklenti gerektirmeden saniyeler içinde açılan hafif mimari.",
+                areasBadge: "Çözüm & Üretim Yelpazemiz",
+                areasTitle: "Yayınevleri İçin Anahtar Teslim Dijital İçerik Modülleri",
+                areasDesc: "Kitaplarınızdaki kazanımları statik sayfalardan çıkarıp öğrencilerin dokunarak, deneyerek ve keşfederek öğrendiği etkileşimli deneyimlere dönüştürüyoruz.",
+                area1Title: "PhET Tarzı Fizik & Kimya Laboratuvarları",
+                area1Desc: "Gerçek zamanlı grafikler, vektör çizimleri, devre kurulumları, gaz kanunları ve moleküler bağ simülasyonlarıyla güvenli sanal laboratuvar ortamları.",
+                area1Tag: "Gerçek Zamanlı Veri & Grafik",
+                area2Title: "ArcGIS Tarzı Etkileşimli Tarih & Coğrafya Haritaları",
+                area2Desc: "Yakınlaştırılabilir, katmanlı (sınırlar, ticaret yolları, savaş rotaları, iklim kuşakları) ve bilgi kartlarıyla zenginleştirilmiş mekânsal tarih atlasları.",
+                area2Tag: "Katmanlı Coğrafi Bilgi Sistemi",
+                area3Title: "İnteraktif Zaman Çizelgeleri & İnfografikler",
+                area3Desc: "Tarihsel olayları neden-sonuç ilişkisi içinde kronolojik olarak bağlayan, görsel ve metinsel derinlik sunan akıcı zaman tünelleri ve veri panoları.",
+                area3Tag: "Kronolojik & Tematik Filtreleme",
+                area4Title: "Oyunlaştırılmış Etkinlikler & HTML5 Modüller",
+                area4Desc: "Sınıf içi yarışma modülleri, kelime/kavram bulmacaları, Educaplay tarzı eşleştirme oyunları ve ses kayıt stüdyosu gibi etkileşimli araçlar.",
+                area4Tag: "Akıllı Tahta & Sınıf İçi Etkileşim",
+                libBadge: "Canlı Etkileşimli Portfolyo",
+                libTitle: "Yayınlanan Simülasyon ve İçeriklerimiz",
+                libDesc: "Toplam <strong style=\"color: var(--text-main);\">48 etkileşimli modül</strong> kategorilere ayrılmıştır. Sayfalar arası geçiş yapabilir ve <strong style=\"color: var(--text-main);\">\"Simülasyonu Başlat\"</strong> ile mobil veya masaüstünde ekrana sığdırılmış tam ekran deneyimleyebilirsiniz.",
+                searchPlaceholder: "Simülasyon, ders veya konu ara...",
+                catAll: "Tümü",
+                catPhysics: "Fizik Simülasyonları",
+                catChemistry: "Kimya & Astronomi",
+                catHistory: "Tarih & Coğrafya",
+                catGames: "Türkçe & Oyunlaştırma",
+                startSimBtn: "Simülasyonu Başlat",
+                openNewTabTitle: "Yeni Sekmede Aç",
+                prevPage: "Önceki",
+                nextPage: "Sonraki",
+                paginationHint: "Sayfalar arası geçiş yaparak tüm içerikleri inceleyebilirsiniz.",
+                emptyTitle: "Aramanızla eşleşen içerik bulunamadı",
+                emptyDesc: "Farklı bir anahtar kelime deneyebilir veya tüm kategorileri görüntüleyebilirsiniz.",
+                emptyBtn: "Tüm İçerikleri Göster",
+                noMatchSummary: "Eşleşen içerik bulunamadı",
+                pageZero: "Sayfa 0 / 0",
+                contactBadge: "Kurumsal İş Birliği & Üretim",
+                contactTitle: "Yayınlarınızı Türkiye Yüzyılı Maarif Modeli'ne Birlikte Hazırlayalım",
+                contactDesc: "Z-Kitap içerikleri, dijital öğrenme platformları, özel simülasyon paketleri ve etkileşimli harita projeleriniz için tecrübeli Ar-Ge ekibimizle tanışın.",
+                contactBullet1: "Yayınevinize özel kurumsal kimlik ve marka giydirme",
+                contactBullet2: "Tüm Z-Kitap motorları, LMS ve akıllı tahtalarla %100 uyum",
+                contactBullet3: "Hızlı prototipleme ve zamanında anahtar teslim proje yönetimi",
+                formTitle: "Proje & İş Birliği Talebi Oluşturun",
+                formSubtitle: "Bilgilerinizi bırakın, demo sunum ve katalog detaylarıyla size dönüş yapalım.",
+                labelName: "Adınız Soyadınız *",
+                phName: "Örn: Ahmet Yılmaz",
+                labelOrg: "Yayınevi / Kurum Adı *",
+                phOrg: "Kurum veya Yayınevi",
+                labelEmail: "Kurumsal E-Posta *",
+                phEmail: "adiniz@kurum.com",
+                labelInterest: "İlgilendiğiniz Alan",
+                opt1: "PhET Tarzı Fizik & Kimya Simülasyonları",
+                opt2: "ArcGIS Tarzı Harita & Zaman Çizelgesi",
+                opt3: "Oyunlaştırılmış Z-Kitap Etkinlikleri",
+                opt4: "Tüm Dersler İçin Kapsamlı İş Birliği",
+                labelMessage: "Proje Notunuz",
+                phMessage: "İhtiyaç duyduğunuz sınıf düzeyleri, dersler veya proje detaylarından kısaca bahsedebilirsiniz...",
+                btnSubmit: "İş Birliği Talebini Gönder",
+                btnSending: "Gönderiliyor...",
+                feedbackTitle: "Talebiniz Başarıyla Alındı!",
+                feedbackDesc: "E-dijitalim proje ekibimiz en kısa sürede sizinle iletişime geçecektir.",
+                footerTagline: "2019'dan Beri Etkileşimli Eğitim Teknolojileri",
+                footerAbout: "Hakkımızda",
+                footerAreas: "Üretim Alanları",
+                footerSims: "Simülasyonlar (48)",
+                footerContact: "İletişim",
+                footerRights: "E-dijitalim Eğitim Teknolojileri. Tüm hakları saklıdır.",
+                modalFitScreen: "Ekrana Sığdır",
+                modalFullScale: "100% Boyut",
+                modalNewTab: "Yeni Sekmede Aç",
+                modalFullscreen: "Tam Ekran",
+                modalExitFullscreen: "Küçült",
+                mobileScaleFitMsg: "Ekrana otomatik sığdırıldı (Tam boyut için sağ üstten değiştirin).",
+                mobileScaleFullMsg: "100% orijinal boyut (Kaydırarak gezinebilirsiniz).",
+                loaderTitle: "Etkileşimli Simülasyon Yükleniyor...",
+                loaderSub: "E-dijitalim HTML5 Simülasyon Motoru"
+            },
+            en: {
+                pageTitle: "E-dijitalim | Interactive EdTech & Simulation Studio Aligned with Maarif Model",
+                brandSubtitle: "EdTech & Simulation Studio",
+                navAbout: "About & Vision",
+                navAreas: "Production Scope",
+                navLibrary: "Simulation Library",
+                mobileNavLibrary: "Simulation Library (48 Modules)",
+                navCta: "Publisher Partnership",
+                mobileNavCta: "Request Quote / Contact",
+                themeDark: "Dark Mode",
+                themeLight: "Light Mode",
+                badgeMaarif: "Aligned with Century of Türkiye Maarif Model",
+                badge2019: "Pioneering Digital Education Since 2019",
+                badgeOrgm: "ORGM Joint Project Track Record",
+                heroTitle1: "Building the Future of",
+                heroTitle2: "Interactive Simulations",
+                heroTitle3: "for Modern Classrooms",
+                heroDesc: "Since the emergence of interactive digital learning in Türkiye in 2019, we have engineered <strong class=\"font-semibold\" style=\"color: var(--text-main);\">PhET-style science labs</strong>, <strong class=\"font-semibold\" style=\"color: var(--text-main);\">ArcGIS-style interactive historical maps</strong>, and gamified learning tools for publishers and educational institutions.",
+                heroBtnExplore: "Explore 48 Live Modules",
+                heroBtnPartner: "Publisher Partnership / Contact",
+                stat1Val: "Since 2019",
+                stat1Label: "Continuous EdTech R&D & Production",
+                stat2Label: "Jointly Delivered Institutional Projects",
+                stat3Label: "Skill-Based Curriculum Alignment",
+                stat4Label: "Live Interactive Simulations",
+                aboutBadge: "Who We Are & Our Vision",
+                aboutTitle: "Engineering First-of-Their-Kind Interactive Learning Technologies",
+                aboutP1: "At <strong style=\"color: var(--text-main);\">E-dijitalim</strong>, we have been at the forefront of educational technology since <strong>2019</strong>, when interactive digital curriculum content first took shape in Türkiye.",
+                aboutP2: "Over the past years, we have co-developed numerous large-scale projects with the <strong>General Directorate of Special Education and Guidance Services (ORGM)</strong>. Our Physics, Chemistry, and Life Sciences simulations created over the last 2 years passed rigorous academic and pedagogical reviews.",
+                aboutBoxTitle: "Bespoke Production for Publishers & Institutions",
+                aboutBoxDesc: "With public procurement scheduled until 2028, we are bringing our full R&D capacity to private publishers, digital learning platforms, and schools—building custom interactive worlds tailored for Z-Books and LMS ecosystems.",
+                pillar1Title: "Pedagogical Engineering",
+                pillar1Desc: "Not just passive animations—we build inquiry-based virtual labs driven by real physics and chemistry formulas where students manipulate variables and test hypotheses.",
+                pillar2Title: "Spatial & Historical Depth",
+                pillar2Desc: "With ArcGIS-style layered historical maps, trade routes, and interactive timelines, we turn abstract history and geography topics into tangible explorations.",
+                pillar3Title: "Accessibility & Inclusion",
+                pillar3Desc: "Backed by our ORGM collaboration experience, we design clean, high-contrast, distraction-free interfaces accessible to learners of all levels.",
+                pillar4Title: "Seamless Integration",
+                pillar4Desc: "Lightweight HTML5 architecture that launches instantly on smartboards (Pardus/Windows), tablets, phones, and any Z-Book / SCORM / LMS platform.",
+                areasBadge: "Solutions & Production Scope",
+                areasTitle: "Turnkey Digital Content Modules for Publishers",
+                areasDesc: "We transform static textbook outcomes into hands-on interactive experiences where students learn by touching, experimenting, and discovering.",
+                area1Title: "PhET-Style Physics & Chemistry Labs",
+                area1Desc: "Safe virtual laboratories featuring real-time graphs, vector diagrams, circuit builders, gas laws, and 3D molecular bonding simulations.",
+                area1Tag: "Real-Time Data & Graphs",
+                area2Title: "ArcGIS-Style Interactive History & Geography Maps",
+                area2Desc: "Zoomable, multi-layered spatial atlases (borders, trade routes, historical campaigns, climate zones) enriched with interactive info cards.",
+                area2Tag: "Layered Geographic Info System",
+                area3Title: "Interactive Timelines & Infographics",
+                area3Desc: "Fluid chronological timelines and data dashboards connecting historical events through clear cause-and-effect relationships.",
+                area3Tag: "Chronological & Thematic Filtering",
+                area4Title: "Gamified Activities & HTML5 Modules",
+                area4Desc: "Classroom quiz competitions, word puzzles, Educaplay-style matching games, and browser-based audio recording tools.",
+                area4Tag: "Smartboard & Classroom Engagement",
+                libBadge: "Live Interactive Portfolio",
+                libTitle: "Published Simulations & Interactive Content",
+                libDesc: "All <strong style=\"color: var(--text-main);\">48 interactive modules</strong> are organized by category. Browse across pages and click <strong style=\"color: var(--text-main);\">\"Launch Simulation\"</strong> to test any module in auto-fit full-screen mode on mobile or desktop.",
+                searchPlaceholder: "Search simulation, subject, or topic...",
+                catAll: "All",
+                catPhysics: "Physics Simulations",
+                catChemistry: "Chemistry & Astronomy",
+                catHistory: "History & Geography",
+                catGames: "Language & Gamification",
+                startSimBtn: "Launch Simulation",
+                openNewTabTitle: "Open in New Tab",
+                prevPage: "Previous",
+                nextPage: "Next",
+                paginationHint: "Navigate through pages to explore all interactive modules.",
+                emptyTitle: "No matching simulations found",
+                emptyDesc: "Try a different keyword or reset filters to browse all categories.",
+                emptyBtn: "Show All Content",
+                noMatchSummary: "No matching content found",
+                pageZero: "Page 0 / 0",
+                contactBadge: "Corporate Partnership & Production",
+                contactTitle: "Let's Align Your Publications with Next-Gen Interactive Learning",
+                contactDesc: "Partner with our experienced R&D team for Z-Book modules, digital learning platforms, custom simulation suites, and interactive map projects.",
+                contactBullet1: "Custom white-label branding tailored to your publishing house",
+                contactBullet2: "100% compatibility with all Z-Book engines, LMS, and smartboards",
+                contactBullet3: "Rapid prototyping and on-time turnkey project delivery",
+                formTitle: "Request a Project & Partnership Demo",
+                formSubtitle: "Leave your details and our team will reach out with a live demo and catalog overview.",
+                labelName: "Full Name *",
+                phName: "e.g. John Doe",
+                labelOrg: "Publisher / Institution *",
+                phOrg: "Organization Name",
+                labelEmail: "Corporate Email *",
+                phEmail: "you@organization.com",
+                labelInterest: "Area of Interest",
+                opt1: "PhET-Style Physics & Chemistry Simulations",
+                opt2: "ArcGIS-Style Interactive Maps & Timelines",
+                opt3: "Gamified Z-Book Activities",
+                opt4: "Full-Curriculum Partnership",
+                labelMessage: "Project Notes",
+                phMessage: "Briefly share target grade levels, subjects, or project requirements...",
+                btnSubmit: "Send Partnership Inquiry",
+                btnSending: "Sending...",
+                feedbackTitle: "Inquiry Received Successfully!",
+                feedbackDesc: "Our E-dijitalim project team will contact you shortly.",
+                footerTagline: "Interactive Educational Technologies Since 2019",
+                footerAbout: "About",
+                footerAreas: "Production Scope",
+                footerSims: "Simulations (48)",
+                footerContact: "Contact",
+                footerRights: "E-dijitalim Educational Technologies. All rights reserved.",
+                modalFitScreen: "Fit Screen",
+                modalFullScale: "100% Size",
+                modalNewTab: "New Tab",
+                modalFullscreen: "Fullscreen",
+                modalExitFullscreen: "Exit Full",
+                mobileScaleFitMsg: "Auto-fitted to your screen (Toggle top-right for 100% size).",
+                mobileScaleFullMsg: "100% native size (Scroll to pan across simulation).",
+                loaderTitle: "Loading Interactive Simulation...",
+                loaderSub: "E-dijitalim HTML5 Simulation Engine"
+            }
+        };
+
+        // ==========================================
+        // 2. KOYU / AÇIK TEMA YÖNETİMİ
+        // ==========================================
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+
+        function applyTheme(theme) {
+            const dict = translations[currentLang];
+            if (theme === 'dark') {
+                htmlEl.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun text-amber-400 text-sm';
+                themeLabel.textContent = dict.themeLight;
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.className = 'fa-solid fa-moon text-blue-600 text-sm';
+                themeLabel.textContent = dict.themeDark;
+            }
+            localStorage.setItem('edijitalim-theme', theme);
+        }
+
+        const savedTheme = localStorage.getItem('edijitalim-theme');
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = htmlEl.classList.contains('dark');
+            applyTheme(isDark ? 'light' : 'dark');
+        });
+
+        // ==========================================
+        // 3. 48 BENZERSİZ İÇERİK VERİTABANI (TR & EN)
+        // ==========================================
+        const categoryMeta = {
+            "fizik": {
+                label: { tr: "Fizik", en: "Physics" },
+                badgeClass: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25",
+                iconClass: "bg-blue-600 text-white shadow-blue-600/25",
+                barClass: "from-blue-600 to-indigo-600"
+            },
+            "kimya-fen": {
+                label: { tr: "Kimya & Astronomi", en: "Chemistry & Astronomy" },
+                badgeClass: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/25",
+                iconClass: "bg-teal-600 text-white shadow-teal-600/25",
+                barClass: "from-teal-500 to-emerald-600"
+            },
+            "sosyal-tarih": {
+                label: { tr: "Tarih & Coğrafya", en: "History & Geography" },
+                badgeClass: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/25",
+                iconClass: "bg-amber-600 text-white shadow-amber-600/25",
+                barClass: "from-amber-500 to-orange-600"
+            },
+            "oyun-etkinlik": {
+                label: { tr: "Türkçe & Oyunlaştırma", en: "Language & Gamification" },
+                badgeClass: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/25",
+                iconClass: "bg-indigo-600 text-white shadow-indigo-600/25",
+                barClass: "from-indigo-500 to-purple-600"
+            }
+        };
+
+        const projectsData = [
+            // KATEGORİ 1: FİZİK SİMÜLASYONLARI (23 İçerik)
+            { id: 1, category: "fizik", icon: "fa-car-battery", url: "https://direnclerinparalelveseribaglanmasi.netlify.app/",
+              tag: { tr: "Elektrik & Devreler", en: "Electricity & Circuits" },
+              title: { tr: "Dirençlerin Paralel ve Seri Bağlanması", en: "Series and Parallel Resistors" },
+              description: { tr: "Elektrik devrelerinde eşdeğer direnç, akım ve gerilim dağılımı.", en: "Equivalent resistance, current, and voltage distribution in electrical circuits." } },
+            { id: 2, category: "fizik", icon: "fa-microchip", url: "https://direncdevresianalizi.netlify.app/",
+              tag: { tr: "Elektrik & Devreler", en: "Electricity & Circuits" },
+              title: { tr: "Direnç Devresi Analizi", en: "Resistor Circuit Analysis" },
+              description: { tr: "Karmaşık direnç devrelerinde ampermetre ve voltmetre ölçümleri.", en: "Ammeter and voltmeter measurements in complex resistor networks." } },
+            { id: 3, category: "fizik", icon: "fa-plug", url: "https://ohmyasasisim.netlify.app/",
+              tag: { tr: "Elektrik & Manyetizma", en: "Electricity & Magnetism" },
+              title: { tr: "Ohm Yasası Laboratuvarı", en: "Ohm's Law Virtual Lab" },
+              description: { tr: "Gerilim, akım ve direnç arasındaki doğrusal ilişki deney düzeneği.", en: "Interactive experiment exploring the linear relationship between voltage, current, and resistance." } },
+            { id: 4, category: "fizik", icon: "fa-battery-full", url: "https://gerilimuretec.netlify.app/",
+              tag: { tr: "Elektrik & Devreler", en: "Electricity & Circuits" },
+              title: { tr: "Gerilim ve Üreteç Bağlantıları", en: "Voltage & Battery Connections" },
+              description: { tr: "Seri ve paralel üreteçlerin lamba parlaklığı ve devre akımına etkisi.", en: "Effects of series and parallel batteries on bulb brightness and circuit current." } },
+            { id: 5, category: "fizik", icon: "fa-wave-square", url: "https://yaylisarkacsim.netlify.app/",
+              tag: { tr: "Dalgalar & Mekanik", en: "Waves & Mechanics" },
+              title: { tr: "Yaylı Sarkaç ve Basit Harmonik Hareket", en: "Mass-Spring Pendulum & Harmonic Motion" },
+              description: { tr: "Yay sabiti, kütle ve periyot ilişkisinin grafiksel analizi.", en: "Graphical analysis of spring constant, mass, and oscillation period." } },
+            { id: 6, category: "fizik", icon: "fa-water", url: "https://dalgasim.netlify.app/",
+              tag: { tr: "Dalgalar", en: "Waves" },
+              title: { tr: "Dalga Mekaniği Simülasyonu", en: "Wave Mechanics Simulation" },
+              description: { tr: "Dalga boyu, frekans ve yayılma hızı etkileşimli laboratuvarı.", en: "Interactive lab for wavelength, frequency, and wave propagation speed." } },
+            { id: 7, category: "fizik", icon: "fa-chart-line", url: "https://genlikdalgasim.netlify.app/",
+              tag: { tr: "Dalgalar & Enerji", en: "Waves & Energy" },
+              title: { tr: "Genlik ve Dalga Enerjisi", en: "Amplitude and Wave Energy" },
+              description: { tr: "Dalga genliği, enerji aktarımı ve titreşim hareketi incelemesi.", en: "Investigation of wave amplitude, energy transfer, and oscillatory motion." } },
+            { id: 8, category: "fizik", icon: "fa-droplet", url: "https://sudalgalarisim.netlify.app/",
+              tag: { tr: "Su Dalgaları", en: "Water Waves" },
+              title: { tr: "Su Dalgaları Laboratuvarı", en: "Water Waves Ripple Tank Lab" },
+              description: { tr: "Su dalgalarında yansıma, kırılma ve derinlik etkisi simülasyonu.", en: "Simulation of reflection, refraction, and water depth effects on wave speed." } },
+            { id: 9, category: "fizik", icon: "fa-sliders", url: "https://dalgasiniflandirmasim.netlify.app/",
+              tag: { tr: "Dalgalar", en: "Waves" },
+              title: { tr: "Dalga Sınıflandırması", en: "Classification of Waves" },
+              description: { tr: "Enine, boyuna ve mekanik/elektromanyetik dalgaların karşılaştırmalı analizi.", en: "Comparative analysis of transverse, longitudinal, and electromagnetic waves." } },
+            { id: 10, category: "fizik", icon: "fa-arrow-down-long", url: "https://serbestdusmesimb.netlify.app/",
+              tag: { tr: "Kuvvet & Hareket", en: "Force & Motion" },
+              title: { tr: "Serbest Düşme ve İvme", en: "Free Fall and Gravitational Acceleration" },
+              description: { tr: "Yerçekimi ivmesi altında hız-zaman ve konum-zaman değişimi.", en: "Velocity-time and position-time graphs under gravitational acceleration." } },
+            { id: 11, category: "fizik", icon: "fa-bolt", url: "https://enerjidonusumsim.netlify.app/",
+              tag: { tr: "İş, Güç & Enerji", en: "Work, Power & Energy" },
+              title: { tr: "Enerji Dönüşümleri Simülasyonu", en: "Energy Forms and Conversions" },
+              description: { tr: "Kinetik, potansiyel ve ısı enerjisi dönüşüm deneyleri.", en: "Experiments on kinetic, potential, and thermal energy conservation." } },
+            { id: 12, category: "fizik", icon: "fa-gauge-high", url: "https://enerjisim.netlify.app/",
+              tag: { tr: "Mekanik Enerji", en: "Mechanical Energy" },
+              title: { tr: "Enerji ve İş Laboratuvarı", en: "Mechanical Energy & Work Lab" },
+              description: { tr: "Mekanik enerji korunumu ve sürtünme kuvveti analizi.", en: "Conservation of mechanical energy and friction force analysis." } },
+            { id: 13, category: "fizik", icon: "fa-sun", url: "https://enerjibicimleri.netlify.app/",
+              tag: { tr: "Enerji Türleri", en: "Forms of Energy" },
+              title: { tr: "Enerji Biçimleri Etkileşimli Modülü", en: "Interactive Forms of Energy Module" },
+              description: { tr: "Günlük hayattaki enerji türleri ve dönüşüm zincirleri.", en: "Everyday energy types and multi-step energy transformation chains." } },
+            { id: 14, category: "fizik", icon: "fa-fire-flame-curved", url: "https://fizikenerji.vercel.app/",
+              tag: { tr: "İş, Güç & Verim", en: "Work, Power & Efficiency" },
+              title: { tr: "Fizik: Enerji ve Güç", en: "Physics: Energy and Power" },
+              description: { tr: "İş, güç ve verim hesaplamaları için etkileşimli deney ortamı.", en: "Interactive environment for calculating work, power, and efficiency." } },
+            { id: 15, category: "fizik", icon: "fa-arrows-left-right", url: "https://kuvvetenerjisim.netlify.app/",
+              tag: { tr: "Kuvvet & Enerji", en: "Force & Energy" },
+              title: { tr: "Kuvvet ve Enerji İlişkisi", en: "Force and Kinetic Energy Relation" },
+              description: { tr: "Net kuvvetin cismin kinetik enerjisine etkisinin incelenmesi.", en: "Investigating how net applied force changes an object's kinetic energy." } },
+            { id: 16, category: "fizik", icon: "fa-arrows-up-down-left-right", url: "https://vektorler.vercel.app/",
+              tag: { tr: "Vektörler & Denge", en: "Vectors & Equilibrium" },
+              title: { tr: "Vektörler ve Bileşke Kuvvet", en: "Vector Addition & Resultant Force" },
+              description: { tr: "İki boyutlu düzlemde vektör toplama, çıkarma ve bileşenlere ayırma.", en: "2D vector addition, subtraction, and component resolution." } },
+            { id: 17, category: "fizik", icon: "fa-truck-ramp-box", url: "https://forkliftsimulasyonu.netlify.app/",
+              tag: { tr: "Tork & Denge", en: "Torque & Balance" },
+              title: { tr: "Forklift ve Kaldırma Kuvveti / İş", en: "Forklift Center of Mass & Work Lab" },
+              description: { tr: "Ağırlık merkezi, tork ve iş-enerji prensibi endüstriyel simülasyonu.", en: "Industrial simulation of center of gravity, torque, and work-energy principles." } },
+            { id: 18, category: "fizik", icon: "fa-wind", url: "https://akiskanlar.vercel.app/",
+              tag: { tr: "Akışkanlar Mekaniği", en: "Fluid Mechanics" },
+              title: { tr: "Akışkanlar Mekaniği", en: "Fluid Dynamics & Bernoulli's Principle" },
+              description: { tr: "Bernoulli ilkesi, kesit alanı ve akış hızı dinamikleri.", en: "Bernoulli's principle, pipe cross-section area, and flow velocity dynamics." } },
+            { id: 19, category: "fizik", icon: "fa-water-ladder", url: "https://sivibasinciveakis.netlify.app/",
+              tag: { tr: "Sıvı Basıncı", en: "Fluid Pressure" },
+              title: { tr: "Sıvı Basıncı ve Akış Dinamiği", en: "Hydrostatic Pressure & Fluid Flow" },
+              description: { tr: "Derinlik ve özkütleye bağlı hidrostatik basınç deneyleri.", en: "Hydrostatic pressure experiments based on fluid depth and density." } },
+            { id: 20, category: "fizik", icon: "fa-fill-drip", url: "https://cresas.github.io/sivibasinciveakis2/",
+              tag: { tr: "Sıvı Basıncı II", en: "Fluid Pressure II" },
+              title: { tr: "Sıvı Basıncı ve Akış II", en: "Fluid Pressure & Communicating Vessels II" },
+              description: { tr: "Bileşik kaplar ve akışkan basıncı ileri seviye simülasyonu.", en: "Advanced simulation of communicating vessels and fluid pressure." } },
+            { id: 21, category: "fizik", icon: "fa-faucet-drip", url: "https://suborususistemi.netlify.app/",
+              tag: { tr: "Hidrolik & Basınç", en: "Hydraulics & Pressure" },
+              title: { tr: "Su Borusu Sistemi ve Basınç", en: "Water Pipe System & Pressure Drop" },
+              description: { tr: "Boru çapı, debi ve basınç kaybı hidrolik simülasyonu.", en: "Hydraulic simulation of pipe diameter, flow rate, and pressure drop." } },
+            { id: 22, category: "fizik", icon: "fa-weight-hanging", url: "https://basincvebaskialani.vercel.app/",
+              tag: { tr: "Katı Basıncı", en: "Solid Pressure" },
+              title: { tr: "Katı Basıncı ve Baskı Alanı", en: "Solid Pressure & Surface Area" },
+              description: { tr: "Yüzey alanı ve ağırlık değişiminin basınca etkisinin görselleştirilmesi.", en: "Visualizing how surface area and weight affect solid pressure." } },
+            { id: 23, category: "fizik", icon: "fa-temperature-half", url: "https://toricellideneyisim.netlify.app/",
+              tag: { tr: "Açık Hava Basıncı", en: "Atmospheric Pressure" },
+              title: { tr: "Toriçelli Açık Hava Basıncı Deneyi", en: "Torricelli Atmospheric Pressure Experiment" },
+              description: { tr: "Cıva sütunu yüksekliği, rakım ve açık hava basıncı ölçümü.", en: "Mercury column height, altitude, and atmospheric pressure measurement." } },
+
+            // KATEGORİ 2: KİMYA & ASTRONOMİ (5 İçerik)
+            { id: 24, category: "kimya-fen", icon: "fa-flask-vial", url: "https://cresas.github.io/kimya-gazlar-kanunlar/",
+              tag: { tr: "Gazlar & Termodinamik", en: "Gases & Thermodynamics" },
+              title: { tr: "Gaz Kanunları Laboratuvarı", en: "Ideal Gas Laws Virtual Lab" },
+              description: { tr: "Boyle, Charles ve Gay-Lussac yasaları için P-V-T deney tüpü.", en: "P-V-T experiment chamber for Boyle's, Charles's, and Gay-Lussac's laws." } },
+            { id: 25, category: "kimya-fen", icon: "fa-atom", url: "https://smkovalentbag.vercel.app/",
+              tag: { tr: "Kimyasal Bağlar", en: "Chemical Bonding" },
+              title: { tr: "Kovalent Bağ ve Molekül Geometrisi", en: "Covalent Bonding & Molecular Geometry" },
+              description: { tr: "Atomlar arası elektron ortaklaşması ve 3B bağ oluşumu.", en: "Electron sharing between atoms and 3D molecular bond formation." } },
+            { id: 26, category: "kimya-fen", icon: "fa-sun", url: "https://sun2.vercel.app/",
+              tag: { tr: "Astronomi & Gök Bilimi", en: "Astronomy & Astrophysics" },
+              title: { tr: "Güneş Sistemi ve Yıldız Yapısı", en: "The Sun & Solar Structure" },
+              description: { tr: "Güneş'in katmanları, enerji üretimi ve gök mekaniği simülasyonu.", en: "Interactive simulation of solar layers, fusion energy, and celestial mechanics." } },
+            { id: 27, category: "kimya-fen", icon: "fa-earth-europe", url: "https://dunyasim.netlify.app/project/",
+              tag: { tr: "Astronomi & Mevsimler", en: "Astronomy & Seasons" },
+              title: { tr: "Dünya'nın Hareketleri ve Mevsimler", en: "Earth's Orbit, Axial Tilt & Seasons" },
+              description: { tr: "Eksen eğikliği, yıllık hareket ve güneş ışınlarının geliş açısı.", en: "Axial tilt, annual revolution, and solar incidence angles across seasons." } },
+            { id: 28, category: "kimya-fen", icon: "fa-moon", url: "https://moon4.vercel.app/",
+              tag: { tr: "Astronomi & Tutulmalar", en: "Astronomy & Eclipses" },
+              title: { tr: "Ay'ın Evreleri ve Tutulmalar", en: "Moon Phases & Solar/Lunar Eclipses" },
+              description: { tr: "Ay'ın Dünya etrafındaki dolanımı, evreleri ve tutulma geometrisi.", en: "Lunar orbit around Earth, moon phases, and eclipse alignment geometry." } },
+
+            // KATEGORİ 3: TARİH, COĞRAFYA & SOSYAL BİLİMLER (10 İçerik)
+            { id: 29, category: "sosyal-tarih", icon: "fa-map-location-dot", url: "https://intxmapc.vercel.app/",
+              tag: { tr: "ArcGIS Tarzı Harita", en: "ArcGIS-Style Map" },
+              title: { tr: "Etkileşimli Coğrafi Bilgi Haritası", en: "Interactive Geographic Information Map" },
+              description: { tr: "ArcGIS tarzı katmanlı ve veri odaklı etkileşimli harita uygulaması.", en: "ArcGIS-style multi-layered, data-driven interactive mapping application." } },
+            { id: 30, category: "sosyal-tarih", icon: "fa-route", url: "https://tarihticaretyoluharitasi.netlify.app/",
+              tag: { tr: "Tarihi Haritalar", en: "Historical Maps" },
+              title: { tr: "Tarihi Ticaret Yolları Haritası", en: "Historical Trade Routes Map" },
+              description: { tr: "İpek ve Baharat yolları üzerinde güzergah ve merkez incelemesi.", en: "Interactive exploration of Silk and Spice Road corridors and trade hubs." } },
+            { id: 31, category: "sosyal-tarih", icon: "fa-timeline", url: "https://tarihzamancizelgesi.netlify.app/",
+              tag: { tr: "Kronoloji & Tarih", en: "Chronology & History" },
+              title: { tr: "Tarihi Zaman Çizelgesi", en: "Interactive Historical Timeline" },
+              description: { tr: "Kronolojik dönemler, olaylar ve neden-sonuç ilişkileri zaman şeridi.", en: "Chronological eras, key events, and cause-and-effect timeline explorer." } },
+            { id: 32, category: "sosyal-tarih", icon: "fa-clock-rotate-left", url: "https://zamancizelgesi3.netlify.app/",
+              tag: { tr: "Çok Katmanlı Kronoloji", en: "Multi-Layer Chronology" },
+              title: { tr: "Etkileşimli Zaman Çizelgesi III", en: "Interactive Multi-Era Timeline III" },
+              description: { tr: "Çok katmanlı tarihsel süreç ve çağ karşılaştırma modülü.", en: "Multi-layered historical process and comparative era timeline module." } },
+            { id: 33, category: "sosyal-tarih", icon: "fa-chart-pie", url: "https://infografik.vercel.app/",
+              tag: { tr: "İnteraktif İnfografik", en: "Interactive Infographic" },
+              title: { tr: "Etkileşimli Tarih İnfografiği", en: "Interactive Historical Infographic" },
+              description: { tr: "Görsel veri kartları ve etkileşimli tarihsel analiz panosu.", en: "Visual data cards and interactive historical analysis dashboard." } },
+            { id: 34, category: "sosyal-tarih", icon: "fa-brain", url: "https://felsefenindogasi.netlify.app/",
+              tag: { tr: "Felsefe Grubu", en: "Philosophy" },
+              title: { tr: "Felsefenin Doğası ve Düşünce", en: "Nature of Philosophy & Critical Thought" },
+              description: { tr: "Felsefi sorular, bilgi kuramı ve düşünce akımları etkileşimli modülü.", en: "Interactive module on philosophical inquiry, epistemology, and schools of thought." } },
+            { id: 35, category: "sosyal-tarih", icon: "fa-table-cells", url: "https://varlikfelsefesi.netlify.app/",
+              tag: { tr: "Felsefe & Word Search", en: "Philosophy Word Search" },
+              title: { tr: "Varlık Felsefesi Kelime Avı", en: "Ontology & Philosophy Word Search" },
+              description: { tr: "Ontoloji kavramlarını pekiştiren etkileşimli Word Search etkinliği.", en: "Interactive word search puzzle reinforcing core ontology concepts." } },
+            { id: 36, category: "sosyal-tarih", icon: "fa-border-all", url: "https://tarihbulmaca.netlify.app/",
+              tag: { tr: "Tarih Bulmacası", en: "History Crossword" },
+              title: { tr: "Tarih Kavramları Bulmacası", en: "Historical Concepts Crossword Puzzle" },
+              description: { tr: "Tarihsel terimler ve olaylar üzerine etkileşimli çengel bulmaca.", en: "Interactive crossword puzzle covering historical terminology and events." } },
+            { id: 37, category: "sosyal-tarih", icon: "fa-trophy", url: "https://bilgiyarismasitarih.netlify.app/",
+              tag: { tr: "Ölçme & Değerlendirme", en: "Assessment & Quiz" },
+              title: { tr: "Tarih Bilgi Yarışması", en: "History Knowledge Quiz Challenge" },
+              description: { tr: "Süreli ve puanlı tarihsel bilgi ölçme ve değerlendirme oyunu.", en: "Timed, score-tracked historical assessment and classroom quiz game." } },
+            { id: 38, category: "sosyal-tarih", icon: "fa-hand-holding-heart", url: "https://oruclagelendegerler.vercel.app/",
+              tag: { tr: "Değerler Eğitimi", en: "Values Education" },
+              title: { tr: "Oruçla Gelen Değerler", en: "Cultural & Moral Values Interactive Module" },
+              description: { tr: "Manevi değerler, yardımlaşma ve kültürel farkındalık etkileşimli içeriği.", en: "Interactive content fostering empathy, solidarity, and cultural awareness." } },
+
+            // KATEGORİ 4: TÜRKÇE, MATEMATİK & OYUNLAŞTIRILMIŞ ETKİNLİKLER (10 İçerik)
+            { id: 39, category: "oyun-etkinlik", icon: "fa-clone", url: "https://turkcekartoyunu.netlify.app/",
+              tag: { tr: "Türkçe & Hafıza", en: "Language & Memory" },
+              title: { tr: "Türkçe Eşleştirme Kart Oyunu", en: "Vocabulary Matching Card Game" },
+              description: { tr: "Kavram ve anlam eşleştirmeye dayalı hafıza ve pekiştirme oyunu.", en: "Memory and reinforcement card-matching game for vocabulary mastery." } },
+            { id: 40, category: "oyun-etkinlik", icon: "fa-right-left", url: "https://zit-anlamli-sozcukler.netlify.app/",
+              tag: { tr: "Türkçe & Söz Varlığı", en: "Vocabulary & Antonyms" },
+              title: { tr: "Zıt Anlamlı Sözcükler Etkinliği", en: "Antonyms & Word Pairs Activity" },
+              description: { tr: "Kelime dağarcığını geliştiren etkileşimli zıt anlam eşleştirme oyunu.", en: "Interactive antonym matching activity expanding student vocabulary." } },
+            { id: 41, category: "oyun-etkinlik", icon: "fa-envelope-open-text", url: "https://tebrik-karti-mektup-e-posta.netlify.app/",
+              tag: { tr: "Yazılı İletişim", en: "Written Communication" },
+              title: { tr: "Tebrik Kartı, Mektup ve E-Posta", en: "Greeting Card, Letter & Email Workshop" },
+              description: { tr: "Yazılı iletişim türlerini uygulamalı öğreten etkileşimli atölye.", en: "Hands-on interactive workshop teaching formal and informal written formats." } },
+            { id: 42, category: "oyun-etkinlik", icon: "fa-frog", url: "https://cresas.github.io/ataturkvecocuk/",
+              tag: { tr: "Educaplay Tarzı Oyun", en: "Educaplay-Style Game" },
+              title: { tr: "Atatürk ve Çocuk (Kurbağa Zıplama)", en: "Atatürk & Children (Froggy Jumps)" },
+              description: { tr: "Doğru yanıtlarla ilerleyen Educaplay tarzı kurbağa zıplama oyunu.", en: "Educaplay-style interactive frog-jumping quiz game driven by correct answers." } },
+            { id: 43, category: "oyun-etkinlik", icon: "fa-heart-pulse", url: "https://cresas.github.io/etkilesimlioyun-kisiselbakim/",
+              tag: { tr: "Hayat Bilgisi", en: "Life Sciences" },
+              title: { tr: "Kişisel Bakım ve Sağlık Oyunu", en: "Personal Care & Healthy Habits Game" },
+              description: { tr: "Hayat bilgisi kazanımlarına uygun oyunlaştırılmış günlük yaşam etkinliği.", en: "Gamified daily hygiene and healthy living activity for primary learners." } },
+            { id: 44, category: "oyun-etkinlik", icon: "fa-shapes", url: "https://nesneleringeometrisi2.vercel.app/",
+              tag: { tr: "Matematik & Geometri", en: "Math & Geometry" },
+              title: { tr: "Nesnelerin Geometrisi (Çapraz Eşleştirme)", en: "Geometry of Objects (Cross Matching)" },
+              description: { tr: "Geometrik cisimler ve günlük nesneleri eşleştiren etkileşimli etkinlik.", en: "Interactive cross-matching game linking 3D geometric solids to real objects." } },
+            { id: 45, category: "oyun-etkinlik", icon: "fa-medal", url: "https://bilgiyarismasib.netlify.app/",
+              tag: { tr: "Sınıf İçi Yarışma", en: "Classroom Quiz" },
+              title: { tr: "Genel Kültür Bilgi Yarışması", en: "General Knowledge Quiz Competition" },
+              description: { tr: "Çoktan seçmeli, skor takipli interaktif sınıf içi yarışma modülü.", en: "Multiple-choice, score-tracked interactive classroom quiz module." } },
+            { id: 46, category: "oyun-etkinlik", icon: "fa-dharmachakra", url: "https://carkifelek-coral.vercel.app/",
+              tag: { tr: "Oyunlaştırma Aracı", en: "Gamification Tool" },
+              title: { tr: "Sınıf İçi Etkileşimli Çarkıfelek", en: "Interactive Classroom Spinner Wheel" },
+              description: { tr: "Rastgele soru ve öğrenci seçimi için dinamik çarkıfelek aracı.", en: "Dynamic spinner wheel tool for random student and question selection." } },
+            { id: 47, category: "oyun-etkinlik", icon: "fa-sliders", url: "https://cresas.github.io/carkifelek/kontrol.html",
+              tag: { tr: "Öğretmen Kontrol Paneli", en: "Teacher Control Panel" },
+              title: { tr: "Özelleştirilebilir Çarkıfelek Kontrol", en: "Customizable Spinner Wheel Dashboard" },
+              description: { tr: "Öğretmen kontrollü soru havuzu ve canlı çark yönetim sistemi.", en: "Teacher-controlled question bank and live wheel management system." } },
+            { id: 48, category: "oyun-etkinlik", icon: "fa-microphone-lines", url: "https://soundrecorder-seven.vercel.app/",
+              tag: { tr: "Dil & Telaffuz", en: "Language & Pronunciation" },
+              title: { tr: "Ses Kaydedici ve Telaffuz Stüdyosu", en: "Browser Voice Recorder & Diction Studio" },
+              description: { tr: "Dil eğitimi ve diksiyon çalışmaları için tarayıcı tabanlı ses kayıt aracı.", en: "Browser-based audio recording tool for language learning and pronunciation." } }
+        ];
+
+        // ==========================================
+        // 4. DİL DEĞİŞTİRME MOTORU (TR / EN)
+        // ==========================================
+        const langToggleBtn = document.getElementById('lang-toggle-btn');
+        const langTrBadge = document.getElementById('lang-tr-badge');
+        const langEnBadge = document.getElementById('lang-en-badge');
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('edijitalim-lang', lang);
+            document.documentElement.lang = lang;
+
+            const dict = translations[lang];
+            document.title = dict.pageTitle;
+
+            // Dil rozetleri vurgusu
+            if (lang === 'tr') {
+                langTrBadge.className = 'text-blue-600 dark:text-blue-400 font-extrabold';
+                langEnBadge.className = 'opacity-55 font-semibold';
+            } else {
+                langEnBadge.className = 'text-blue-600 dark:text-blue-400 font-extrabold';
+                langTrBadge.className = 'opacity-55 font-semibold';
+            }
+
+            // data-i18n metinlerini güncelle
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Input placeholder ve tema etiketini güncelle
+            document.getElementById('search-input').placeholder = dict.searchPlaceholder;
+            document.getElementById('name').placeholder = dict.phName;
+            document.getElementById('organization').placeholder = dict.phOrg;
+            document.getElementById('email').placeholder = dict.phEmail;
+            document.getElementById('message').placeholder = dict.phMessage;
+
+            const isDark = htmlEl.classList.contains('dark');
+            themeLabel.textContent = isDark ? dict.themeLight : dict.themeDark;
+
+            // Modal açıksa modal buton metinlerini de güncelle
+            updateModalScaleLabels();
+            if (typeof isFullscreen !== 'undefined') {
+                document.getElementById('fullscreen-text').textContent = isFullscreen ? dict.modalExitFullscreen : dict.modalFullscreen;
+            }
+
+            // Kartları ve sayfalandırmayı seçili dilde yeniden oluştur
+            renderProjects(false);
+        }
+
+        langToggleBtn.addEventListener('click', () => {
+            applyLanguage(currentLang === 'tr' ? 'en' : 'tr');
+        });
+
+        // ==========================================
+        // 5. FİLTRELEME VE SAYFALANDIRMA (9 KART / SAYFA)
+        // ==========================================
+        const ITEMS_PER_PAGE = 9;
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let currentPage = 1;
+
+        const projectsGrid = document.getElementById('projects-grid');
+        const emptyState = document.getElementById('empty-state');
+        const filterBtns = document.querySelectorAll('.filter-pill');
+        const searchInput = document.getElementById('search-input');
+        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+        const resultsSummary = document.getElementById('results-summary');
+        const pageIndicator = document.getElementById('page-indicator');
+        const paginationWrapper = document.getElementById('pagination-wrapper');
+        const paginationControls = document.getElementById('pagination-controls');
+        const librarySection = document.getElementById('kutuphane');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        function observeRevealElements() {
+            document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => {
+                revealObserver.observe(el);
+            });
+        }
+
+        function getFilteredProjects() {
+            const locale = currentLang === 'tr' ? 'tr-TR' : 'en-US';
+            const query = currentSearch.toLocaleLowerCase(locale).trim();
+            return projectsData.filter(item => {
+                const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+                const catLabel = categoryMeta[item.category]?.label[currentLang] || '';
+                const titleText = item.title[currentLang];
+                const descText = item.description[currentLang];
+                const tagText = item.tag[currentLang];
+
+                const matchesSearch = !query ||
+                    titleText.toLocaleLowerCase(locale).includes(query) ||
+                    descText.toLocaleLowerCase(locale).includes(query) ||
+                    tagText.toLocaleLowerCase(locale).includes(query) ||
+                    catLabel.toLocaleLowerCase(locale).includes(query);
+                return matchesCategory && matchesSearch;
+            });
+        }
+
+        function renderProjects(scrollToTop = false) {
+            const dict = translations[currentLang];
+            const filtered = getFilteredProjects();
+            const totalItems = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+
+            if (currentPage > totalPages) currentPage = 1;
+
+            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, totalItems);
+            const pageItems = filtered.slice(startIndex, endIndex);
+
+            projectsGrid.innerHTML = '';
+
+            if (totalItems === 0) {
+                projectsGrid.classList.add('hidden');
+                paginationWrapper.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                resultsSummary.innerHTML = dict.noMatchSummary;
+                pageIndicator.textContent = dict.pageZero;
+                return;
+            }
+
+            projectsGrid.classList.remove('hidden');
+            paginationWrapper.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            // Üst bilgi metinlerini dile göre güncelle
+            if (currentLang === 'tr') {
+                resultsSummary.innerHTML = `Toplam <strong style="color: var(--text-main);">${totalItems}</strong> içerikten <strong style="color: var(--text-main);">${startIndex + 1} - ${endIndex}</strong> arası gösteriliyor`;
+                pageIndicator.textContent = `Sayfa ${currentPage} / ${totalPages}`;
+            } else {
+                resultsSummary.innerHTML = `Showing <strong style="color: var(--text-main);">${startIndex + 1} - ${endIndex}</strong> of <strong style="color: var(--text-main);">${totalItems}</strong> modules`;
+                pageIndicator.textContent = `Page ${currentPage} / ${totalPages}`;
+            }
+
+            // Kartları oluştur
+            pageItems.forEach((project, idx) => {
+                const meta = categoryMeta[project.category] || categoryMeta['fizik'];
+                const card = document.createElement('article');
+                card.className = 'collab-card reveal rounded-2xl overflow-hidden flex flex-col justify-between group';
+                card.style.transitionDelay = `${(idx % 3) * 60}ms`;
+
+                card.innerHTML = `
+                    <!-- Üst Renkli Vurgu Çizgisi -->
+                    <div class="h-1.5 w-full bg-gradient-to-r ${meta.barClass}"></div>
+
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                        <!-- Üst Meta: İkon ve Kategori Etiketi -->
+                        <div class="flex items-start justify-between gap-3 mb-4 sm:mb-5">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl ${meta.iconClass} shadow-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid ${project.icon} text-lg sm:text-xl"></i>
+                            </div>
+                            <div class="flex flex-col items-end gap-1 text-right">
+                                <span class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold border ${meta.badgeClass}">
+                                    ${meta.label[currentLang]}
+                                </span>
+                                <span class="text-[11px] font-medium" style="color: var(--text-subtle);">
+                                    ${project.tag[currentLang]}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Başlık & Açıklama -->
+                        <h3 class="font-display font-bold text-base sm:text-lg mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug" style="color: var(--text-main);">
+                            ${project.title[currentLang]}
+                        </h3>
+                        <p class="text-xs sm:text-sm leading-relaxed flex-1" style="color: var(--text-muted);">
+                            ${project.description[currentLang]}
+                        </p>
+                    </div>
+
+                    <!-- Alt Aksiyon Alanı -->
+                    <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 flex items-center gap-2.5">
+                        <button 
+                            type="button"
+                            onclick="openSimulationModal(${project.id})"
+                            class="flex-1 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer border group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600"
+                            style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-main);">
+                            <i class="fa-solid fa-play text-xs"></i>
+                            <span>${dict.startSimBtn}</span>
+                        </button>
+                        <a 
+                            href="${project.url}" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            title="${dict.openNewTabTitle}"
+                            class="w-11 h-11 rounded-xl border flex items-center justify-center transition-colors shrink-0 hover:border-blue-500 hover:text-blue-600"
+                            style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-muted);">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+
+            renderPagination(totalPages);
+            observeRevealElements();
+
+            if (scrollToTop) {
+                const navOffset = 90;
+                const targetTop = librarySection.getBoundingClientRect().top + window.scrollY - navOffset;
+                window.scrollTo({ top: targetTop, behavior: 'smooth' });
+            }
+        }
+
+        function renderPagination(totalPages) {
+            const dict = translations[currentLang];
+            paginationControls.innerHTML = '';
+
+            // Önceki Butonu
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.className = `px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-1.5 ${
+                currentPage === 1 ? 'opacity-40 cursor-not-allowed' : 'filter-pill cursor-pointer'
+            }`;
+            if (currentPage === 1) {
+                prevBtn.style.backgroundColor = 'var(--bg-surface)';
+                prevBtn.style.borderColor = 'var(--border-color)';
+                prevBtn.style.color = 'var(--text-subtle)';
+            }
+            prevBtn.innerHTML = `<i class="fa-solid fa-chevron-left text-[11px]"></i><span>${dict.prevPage}</span>`;
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderProjects(true);
+                }
+            });
+            paginationControls.appendChild(prevBtn);
+
+            // Sayfa Numaraları (1, 2, 3...)
+            for (let page = 1; page <= totalPages; page++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.type = 'button';
+                const isActive = page === currentPage;
+                pageBtn.className = `w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    isActive ? 'filter-pill active' : 'filter-pill'
+                }`;
+                pageBtn.textContent = page;
+                pageBtn.addEventListener('click', () => {
+                    if (currentPage !== page) {
+                        currentPage = page;
+                        renderProjects(true);
+                    }
+                });
+                paginationControls.appendChild(pageBtn);
+            }
+
+            // Sonraki Butonu
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.className = `px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-1.5 ${
+                currentPage === totalPages ? 'opacity-40 cursor-not-allowed' : 'filter-pill cursor-pointer'
+            }`;
+            if (currentPage === totalPages) {
+                nextBtn.style.backgroundColor = 'var(--bg-surface)';
+                nextBtn.style.borderColor = 'var(--border-color)';
+                nextBtn.style.color = 'var(--text-subtle)';
+            }
+            nextBtn.innerHTML = `<span>${dict.nextPage}</span><i class="fa-solid fa-chevron-right text-[11px]"></i>`;
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderProjects(true);
+                }
+            });
+            paginationControls.appendChild(nextBtn);
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                currentCategory = btn.getAttribute('data-category');
+                currentPage = 1;
+                renderProjects(false);
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            currentPage = 1;
+            renderProjects(false);
+        });
+
+        resetFiltersBtn.addEventListener('click', () => {
+            currentSearch = '';
+            searchInput.value = '';
+            currentPage = 1;
+            filterBtns[0].click();
+        });
+
+        // ==========================================
+        // 6. MOBİL UYUMLU CANLI SİMÜLASYON MODALI
+        // ==========================================
+        const simModal = document.getElementById('sim-modal');
+        const modalContainer = document.getElementById('modal-container');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalExternalLink = document.getElementById('modal-external-link');
+        const iframeViewport = document.getElementById('iframe-viewport');
+        const simIframe = document.getElementById('sim-iframe');
+        const iframeLoader = document.getElementById('iframe-loader');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalFullscreenBtn = document.getElementById('modal-fullscreen-btn');
+        const fullscreenIcon = document.getElementById('fullscreen-icon');
+        const fullscreenText = document.getElementById('fullscreen-text');
+        const modalFitBtn = document.getElementById('modal-fit-btn');
+        const fitIcon = document.getElementById('fit-icon');
+        const fitText = document.getElementById('fit-text');
+        const mobileRotateBar = document.getElementById('mobile-rotate-bar');
+        const mobileScaleInfo = document.getElementById('mobile-scale-info');
+        const mobileBarClose = document.getElementById('mobile-bar-close');
+
+        let isFullscreen = false;
+        let isFitMode = true;
+        let activeProjectId = null;
+
+        function updateModalScaleLabels() {
+            const dict = translations[currentLang];
+            if (isFitMode) {
+                fitIcon.className = 'fa-solid fa-magnifying-glass-plus';
+                fitText.textContent = dict.modalFullScale;
+                mobileScaleInfo.textContent = dict.mobileScaleFitMsg;
+            } else {
+                fitIcon.className = 'fa-solid fa-compress-arrows-alt';
+                fitText.textContent = dict.modalFitScreen;
+                mobileScaleInfo.textContent = dict.mobileScaleFullMsg;
+            }
+        }
+
+        function applyIframeScaling() {
+            if (simModal.classList.contains('hidden')) return;
+
+            const vw = iframeViewport.clientWidth;
+            const vh = iframeViewport.clientHeight;
+
+            if (!vw || !vh) return;
+
+            // Masaüstü geniş ekranlarda (> 900px) doğrudan %100 doğal genişlik-yükseklik kullan
+            if (vw > 900 || !isFitMode) {
+                iframeViewport.classList.remove('fit-mode');
+                simIframe.style.position = 'relative';
+                simIframe.style.left = '0';
+                simIframe.style.top = '0';
+                simIframe.style.transform = 'none';
+                simIframe.style.width = vw > 900 ? '100%' : '1024px';
+                simIframe.style.height = vw > 900 ? '100%' : Math.max(vh, 720) + 'px';
+                return;
+            }
+
+            // Mobil ve dar tablet ekranlarında (< 900px) simülasyonun tamamının kırpılmadan görünmesi için sanal masaüstü kanvasını ekrana oranla
+            iframeViewport.classList.add('fit-mode');
+            const virtualWidth = 1024;
+            const scale = vw / virtualWidth;
+            const virtualHeight = Math.ceil(vh / scale);
+
+            simIframe.style.position = 'absolute';
+            simIframe.style.left = '0px';
+            simIframe.style.top = '0px';
+            simIframe.style.width = `${virtualWidth}px`;
+            simIframe.style.height = `${virtualHeight}px`;
+            simIframe.style.transform = `scale(${scale})`;
+        }
+
+        window.openSimulationModal = function(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+
+            activeProjectId = projectId;
+            const meta = categoryMeta[project.category] || categoryMeta['fizik'];
+            modalTitle.textContent = project.title[currentLang];
+            modalBadge.textContent = meta.label[currentLang];
+            modalExternalLink.href = project.url;
+
+            isFitMode = true;
+            updateModalScaleLabels();
+            mobileRotateBar.classList.remove('hidden');
+
+            iframeLoader.classList.remove('hidden');
+            simIframe.src = project.url;
+
+            simIframe.onload = () => {
+                iframeLoader.classList.add('hidden');
+                applyIframeScaling();
+            };
+
+            setTimeout(() => {
+                iframeLoader.classList.add('hidden');
+            }, 3500);
+
+            simModal.classList.remove('hidden');
+            simModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            // Modal açıldıktan hemen sonra boyutları hesapla
+            requestAnimationFrame(() => {
+                applyIframeScaling();
+                setTimeout(applyIframeScaling, 120);
+            });
+        };
+
+        function closeSimulationModal() {
+            simModal.classList.add('hidden');
+            simModal.classList.remove('flex');
+            simIframe.src = 'about:blank';
+            document.body.style.overflow = '';
+            activeProjectId = null;
+
+            if (isFullscreen) {
+                toggleModalFullscreen();
+            }
+        }
+
+        function toggleModalFullscreen() {
+            const dict = translations[currentLang];
+            isFullscreen = !isFullscreen;
+            if (isFullscreen) {
+                modalContainer.classList.add('modal-fullscreen');
+                simModal.classList.remove('p-2', 'sm:p-5');
+                fullscreenIcon.classList.replace('fa-expand', 'fa-compress');
+                fullscreenText.textContent = dict.modalExitFullscreen;
+            } else {
+                modalContainer.classList.remove('modal-fullscreen');
+                simModal.classList.add('p-2', 'sm:p-5');
+                fullscreenIcon.classList.replace('fa-compress', 'fa-expand');
+                fullscreenText.textContent = dict.modalFullscreen;
+            }
+            setTimeout(applyIframeScaling, 150);
+        }
+
+        modalFitBtn.addEventListener('click', () => {
+            isFitMode = !isFitMode;
+            updateModalScaleLabels();
+            applyIframeScaling();
+        });
+
+        mobileBarClose.addEventListener('click', () => {
+            mobileRotateBar.classList.add('hidden');
+            setTimeout(applyIframeScaling, 50);
+        });
+
+        window.addEventListener('resize', applyIframeScaling);
+        window.addEventListener('orientationchange', () => {
+            setTimeout(applyIframeScaling, 200);
+        });
+
+        modalCloseBtn.addEventListener('click', closeSimulationModal);
+        modalFullscreenBtn.addEventListener('click', toggleModalFullscreen);
+
+        simModal.addEventListener('click', (e) => {
+            if (e.target === simModal) closeSimulationModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !simModal.classList.contains('hidden')) {
+                closeSimulationModal();
+            }
+        });
+
+        // ==========================================
+        // 7. MOBİL MENÜ & İLETİŞİM FORMU
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dict = translations[currentLang];
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalHTML = submitBtn.innerHTML;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>${dict.btnSending}</span>`;
+
+            setTimeout(() => {
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHTML;
+                formFeedback.classList.remove('hidden');
+
+                setTimeout(() => {
+                    formFeedback.classList.add('hidden');
+                }, 6000);
+            }, 800);
+        });
+
+        // İlk Yükleme
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        observeRevealElements();
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
+}
+
+/* ══════════════ TEMA DEĞİŞKENLERİ (açık / koyu) ══════════════ */
+:root {
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-nav: rgba(255, 255, 255, 0.88);
+  --text-main: #0b1633;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --border-color: #e2e8f0;
+  --accent: #2563eb;
+  --accent-2: #0ea5e9;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.14);
+  --grid-line: rgba(37, 99, 235, 0.05);
+  --card-shadow: 0 4px 20px -4px rgba(11, 22, 51, 0.06);
+  --card-hover-shadow: 0 0 0 3px var(--accent-soft), 0 18px 34px -10px rgba(11, 22, 51, 0.14);
+}
+
+.dark {
+  --bg-main: #060b19;
+  --bg-surface: #0f172a;
+  --bg-elevated: #1e293b;
+  --bg-nav: rgba(6, 11, 25, 0.88);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-subtle: #94a3b8;
+  --border-color: #1e293b;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.22);
+  --grid-line: rgba(59, 130, 246, 0.07);
+  --card-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.45);
+  --card-hover-shadow: 0 0 0 3px var(--accent-soft), 0 20px 38px -10px rgba(0, 0, 0, 0.65);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ══════════════ VİTRİN BİLEŞENLERİ ══════════════ */
+.glass-nav {
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.hero-surface {
+  background:
+    radial-gradient(1000px 460px at 12% -10%, var(--accent-soft), transparent 62%),
+    radial-gradient(760px 420px at 92% 4%, rgba(14, 165, 233, 0.16), transparent 60%),
+    var(--bg-main);
+}
+
+.menu-box {
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.menu-box:hover {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.collab-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.collab-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.project-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.filter-pill {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  transition: all 0.18s ease;
+}
+
+.filter-pill:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
+}
+
+.filter-pill.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px -8px var(--accent);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -10px var(--accent);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+}
+
+.input-base {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  transition: all 0.18s ease;
+}
+
+.input-base:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input-base::placeholder {
+  color: var(--text-subtle);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), #14b8a6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge-accent {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.count-badge {
+  background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+
+.filter-pill.active .count-badge {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.divider-accent {
+  height: 3px;
+  width: 64px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.admin-nav-item {
+  color: var(--text-muted);
+  transition: all 0.16s ease;
+}
+
+.admin-nav-item:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.admin-nav-item.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+}
+
+.table-row:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* ══════════════ SCROLLBAR ══════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-subtle) 60%, transparent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
